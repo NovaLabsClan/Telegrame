@@ -1,0 +1,22 @@
+{
+  "name": "general-multi-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "check": "node --check src/index.js && node --check src/commands/reminders.js",
+    "backup": "bash scripts/backup-db.sh"
+  },
+  "dependencies": {
+    "axios": "^1.23.0",
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.6.1",
+    "grammy": "^1.48.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Bot Telegram polyvalent (grammY)"
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=General Multi Bot (Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/mon/general_multi_bot
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+# Recommandé: mettre BOT_TOKEN dans un fichier env séparé protégé
+EnvironmentFile=/home/mon/general_multi_bot/.env
+
+[Install]
+WantedBy=multi-user.target
