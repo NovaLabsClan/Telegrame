@@ -2,6 +2,7 @@ import { Bot } from 'grammy';
 import dns from 'node:dns';
 import net from 'node:net';
 import { BOT_TOKEN, BOT_NAME } from './config.js';
+import { IA, IA as iaFunc } from './ai.js';
 
 // Workaround for environments where IPv6 is broken/unreachable and Node's
 // autoSelectFamily causes Telegram API connections to time out.
@@ -15,8 +16,16 @@ import { registerStart } from './commands/start.js';
 import { registerInfo } from './commands/info.js';
 import { registerUtils } from './commands/utils.js';
 import { registerWeather } from './commands/weather.js';
+import { registerSearch } from './commands/search.js';
+import { registerAIONLINE } from './commands/ai-online.js';
 import { registerNotes } from './commands/notes.js';
 import { registerReminders, loadPendingReminders } from './commands/reminders.js';
+import { registerQR } from './commands/qr.js';
+import { registerRand } from './commands/rand.js';
+import { registerDefine } from './commands/define.js';
+import { registerTrad } from './commands/trad.js';
+import { registerWikipedia } from './commands/wikipedia.js';
+import { registerUrban } from './commands/urban.js';
 
 console.log(`🚀 Démarrage de ${BOT_NAME}...`);
 
@@ -44,20 +53,50 @@ registerStart(bot);
 registerInfo(bot);
 registerUtils(bot);
 registerWeather(bot);
+registerSearch(bot);
 registerNotes(bot);
 registerReminders(bot);
+registerAIONLINE(bot);
+registerQR(bot);
+registerRand(bot);
+registerDefine(bot);
+registerTrad(bot);
+registerWikipedia(bot);
+registerUrban(bot);
 
-// Réponse par défaut quand l'utilisateur envoie un texte qui n'est pas une commande
+function registerAI(bot) {
+    // Commande /ai : poser une question à l'IA
+    bot.command('ai', async (ctx) => {
+        const question = ctx.match?.trim();
+        if (!question) {
+            return ctx.reply('Usage : /ai comment ça va ?');
+        }
+        const reponse = IA(question);
+        if (reponse) {
+            return ctx.reply(`🤖 ${reponse}`);
+        }
+        ctx.reply('❓ Je ne sais pas répondre à ça pour l\'instant.essaie avec /help pour voir mes commandes.');
+    });
+}
+
+// Réponse par défaut : d'abord essayer l'IA, puis message classique
 bot.on('message:text', async (ctx) => {
     const text = ctx.message.text || '';
-    if (text.startsWith('/')) {
-        return ctx.reply("❓ Commande inconnue. Tape /help pour voir la liste des commandes.");
-    }
+    if (text.startsWith('/')) return next(); // laissés aux commandes
+
     // Évite de spammer les groupes : répond seulement en privé
     if (ctx.chat?.type !== 'private') return;
+
+    // Test IA d'abord
+    const iaResponse = IA(text);
+    if (iaResponse) {
+        return ctx.reply(`💡 ${iaResponse}`);
+    }
+
+    // Fallback : réponse par défaut si IA ne comprend pas
     return ctx.reply(
         "👋 Je t'ai bien lu !\n" +
-        "Je fonctionne avec des commandes. Tape /help pour voir ce que je peux faire."
+        "Pose-moi une question comme \"salut\", \"comment vas‑tu\", \"au revoir\" ou essaie /help pour voir mes commandes."
     );
 });
 
