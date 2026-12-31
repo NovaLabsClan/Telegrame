@@ -104,11 +104,13 @@ async function openAIQuery(question) {
 async function geminiQuery(question) {
     if (!geminiClient) return null;
 
-    // Essayer d'abord v1beta avec gemini-1.5-flash, puis fallback
+    // Essayer les modèles Gemini disponibles, du plus récent au plus ancien
     const modelsToTry = [
+        'gemini-2.5-pro',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
         'gemini-1.5-flash',
         'gemini-1.0-pro',
-        'gemini-pro'
     ];
 
     for (const model of modelsToTry) {
@@ -172,35 +174,57 @@ async function geminiQuery(question) {
  */
 
 const reponses = {
-    // Questions d'identité
-    "qui es tu" : "Je m'appelle General Multi Bot et je suis créé par toi avec grammY + Node.js.",
-    "qui es toi" : "Je m'appelle General Multi Bot et je suis créé par grammY + Node.js.",
-    "ton nom" : "Je m'appelle General Multi Bot.",
+    // Salutations et discussion (adapté de Bot-Telegram-main/Core/auto_reply.py)
+    'bonjour': 'Salut 👋 comment tu vas ?',
+    'bjr': 'Salut 👋 comment tu vas ?',
+    'yo': 'Salut 👋 quoi de neuf ?',
+    'ça va': 'Oui ça va très bien merci 🤖 et toi ?',
+    'ca va': 'Oui ça va très bien merci 🤖 et toi ?',
+    'bien': 'Idem de mon côté 😊',
+    'merci': 'Avec plaisir 😎',
+    'au revoir': 'À bientôt ! 👋',
+    'salut': 'Salut 👋 comment tu vas ?',
+
+    // Identité
+    "qui es tu" : "Je suis ton bot multifonctions 🤖 créé par Machine 😎",
+    "qui est tu" : "Je suis ton bot multifonctions 🤖 créé par Machine 😎",
+    "qui es toi" : "Je suis ton bot multifonctions 🤖 créé par Machine 😎",
+    "ton nom" : "Je suis ton bot multifonctions 🤖 créé par Machine 😎",
     "je m'appelle" : "Content de te rencontrer !",
 
     // Aide et sujet
-    "aide" : "Voici ce que je peux faire : /start, /help, /calc, /meteo, /note, /rappel, /uuid, /mdp, /de, /pileface, /info, /rand, /define, /qr, /trad, /wikipedia, /urban.",
-    "que peux tu faire" : "Je suis un bot polyvalent : calcul météo notes rappels UUID mot de passe dés pile/face, nombres aléatoires, définitions, codes QR, traductions, Wikipedia et Urban Dictionary.",
+    "aide" : "Tape /help pour voir toutes mes commandes (maths, jeux, météo, messagerie, médias, IA...).",
+    "help" : "Tape /help pour voir toutes mes commandes (maths, jeux, météo, messagerie, médias, IA...).",
+    "help" : "Tape /help pour voir toutes mes commandes (maths, jeux, météo, messagerie, médias, IA...).",
+    "que peux tu faire" : "Je suis un bot polyvalent : calculs, jeux, météo et heure locale, notes et rappels, messagerie, utilitaires, médias, actualités et IA. Tape /help !",
 
     // Feeling
     "comment vas tu" : "Je vais bien, merci d'avoir demandé ! Et toi ?",
     "comment ça va" : "Ça va bien !",
+    "comment ca va" : "Ça va bien !",
     "comment allez vous" : "Je vais très bien, merci de demander !",
 
-    // Droit
-    "heure" : "Il est minuit moins le quart... pardon, pour l'heure exacte, utilise /heure !",
+    // Réponses héritées de Bot-Telegram-main
+    "imbécile": "Et toi tu es idiot",
+    "imbecile": "Et toi tu es idiot",
+    "idiot": "Va te faire foutre🖕️",
+    "fou": "Va te faire foutre🖕️",
+    "tu es bete": "Va te faire foutre🖕️",
+    "tu es bête": "Va te faire foutre🖕️",
+    "mouf": "Sale Gros con ",
+    "con": "Espece de feignant",
+    "ta maman": "Ca ne m'atteint pas ",
+    "acer": "Que veux tu faire aujourd'hui",
+    "asser": "Que veux tu faire aujourd'hui",
+    "enfoirés": "Ignorant",
+    "enfoires": "Ignorant",
+    "ton cu": "Stupide que tu es ",
+
+    // Utilitaires
+    "heure" : "Pour l'heure exacte, utilise /heure (serveur) ou /time <ville>.",
     "date" : "Pour la date d'aujourd'hui, utilise /date.",
-
-    // Maths
     "calcul" : "Utilise /calc <expression> pour calculer (ex: /calc 2+3*4).",
-
-    // Droit divers
-    "merci" : "De rien ! 😊",
     "de rien" : "De rien ! Et bonne journée !",
-    "au revoir" : "À bientôt ! 👋",
-    "salut" : "Salut ! Qu'est-ce que je peux faire pour toi ?",
-
-    // Par défaut (retourne null pour laisser essayer l'IA)
 };
 
 // Normaliser le texte : minuscules, pas de ponctuation en excès

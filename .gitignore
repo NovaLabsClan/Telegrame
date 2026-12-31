@@ -4,3 +4,6 @@ bot.db
 backups/
 *.log
 .DS_Store
+
+# Reference source (contains secrets)
+Bot-Telegram-main/

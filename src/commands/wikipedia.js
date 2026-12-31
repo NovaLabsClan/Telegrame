@@ -1,7 +1,7 @@
 import { escapeHtml } from '../utils/format.js';
 
 export function registerWikipedia(bot) {
-    bot.command('wikipedia', async (ctx) => {
+    bot.command(['wikipedia', 'wiki'], async (ctx) => {
         const sujet = ctx.match?.trim();
         if (!sujet) {
             return ctx.reply('Usage : /wikipedia Intelligence artificielle');

@@ -1,8 +1,9 @@
-import { ADMIN_IDS } from '../config.js';
+import { ADMIN_IDS, OWNER_IDS } from '../config.js';
 
 export function isAdmin(userId) {
-  if (!ADMIN_IDS.length) return false;
-  return ADMIN_IDS.includes(Number(userId));
+  const all = [...ADMIN_IDS, ...OWNER_IDS];
+  if (!all.length) return false;
+  return all.includes(Number(userId));
 }
 
 export function adminOnly() {

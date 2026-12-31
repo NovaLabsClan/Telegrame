@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { escapeHtml } from '../utils/format.js';
 
 /**
  * Module IA en ligne via Hugging Face Inference API.

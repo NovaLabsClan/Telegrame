@@ -62,7 +62,7 @@ export function registerUtils(bot) {
         const msg = await ctx.reply('🏓 Pong...');
         const ms = Date.now() - start;
         try {
-            await ctx.api.editMessageText(msg.chat.id, msg.message_id, `🏓 Pong ! ${ms} ms`);
+            await ctx.api.editMessageText(msg.chat.id, msg.message_id, `🏓 Pong ! Je suis en ligne ✅ (${ms} ms)`);
         } catch {
             // ignore edit errors
         }

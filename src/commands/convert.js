@@ -19,7 +19,7 @@ export function registerConvert(bot) {
 
         // Parser: "100 USD en EUR" ou "10 cm en inch"
         const parts = input.split(/\s+/);
-        if (parts.length < 5 || !parts[3].toLowerCase() === 'en') {
+        if (parts.length !== 4 || parts[2].toLowerCase() !== 'en') {
             return ctx.reply('Usage : /convert <quantité> <unité1> en <unité2>\nExemple : /convert 100 USD en EUR');
         }
 
